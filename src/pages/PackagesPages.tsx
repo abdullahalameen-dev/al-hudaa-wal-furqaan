@@ -5,7 +5,7 @@ import { useApp } from '../context/AppContext.tsx';
 import { UI_COPY, buildWhatsAppUrl, formatNaira } from '../lib/i18n.ts';
 
 export function UmrahPackagesPage() {
-  const { lang, navigate, site, getContentText } = useApp();
+  const { lang, navigate, site, getContentText, openDemoModal } = useApp();
   const t = UI_COPY[lang];
   const umrahPackages = site.packages.filter((p) => p.type === 'umrah');
 
@@ -45,10 +45,10 @@ export function UmrahPackagesPage() {
             </p>
             <button
               type="button"
-              onClick={() => navigate('/book')}
+              onClick={openDemoModal}
               className="px-6 py-3 bg-[#064E3B] text-[#FAF8F1] text-sm font-semibold rounded-sm cursor-pointer"
             >
-              {t.enquireNow}
+              {t.applyForUmrah}
             </button>
           </div>
         ) : (
@@ -128,12 +128,10 @@ export function UmrahPackagesPage() {
                         <button
                           type="button"
                           disabled={pkg.status === 'sold_out'}
-                          onClick={() =>
-                            navigate(`/book?type=umrah&package=${encodeURIComponent(pkg.id)}`)
-                          }
+                          onClick={openDemoModal}
                           className="px-5 py-2.5 bg-[#064E3B] text-[#FAF8F1] hover:bg-[#022C22] disabled:opacity-50 text-sm font-semibold rounded-sm cursor-pointer whitespace-nowrap"
                         >
-                          {t.enquireNow}
+                          {pkg.status === 'sold_out' ? t.soldOut : t.bookNow}
                         </button>
                         <a
                           href={waLink}
@@ -163,7 +161,7 @@ export function UmrahPackagesPage() {
 }
 
 export function HajjPackagesPage() {
-  const { lang, navigate, site } = useApp();
+  const { lang, navigate, site, openDemoModal } = useApp();
   const t = UI_COPY[lang];
   const hajjPackages = site.packages.filter((p) => p.type === 'hajj');
   const waHajj = buildWhatsAppUrl(
@@ -233,13 +231,22 @@ export function HajjPackagesPage() {
                 <p className="text-2xl font-semibold text-[#064E3B] tabular-nums">
                   {formatNaira(pkg.priceNgn, lang)}
                 </p>
-                <button
-                  type="button"
-                  onClick={() => navigate(`/packages/${pkg.slug}`)}
-                  className="px-5 py-2.5 bg-[#064E3B] text-[#FAF8F1] text-sm font-medium rounded-sm cursor-pointer"
-                >
-                  {t.viewDetails}
-                </button>
+                <div className="flex flex-wrap gap-3">
+                  <button
+                    type="button"
+                    onClick={() => navigate(`/packages/${pkg.slug}`)}
+                    className="px-4 py-2.5 border border-[#064E3B] text-[#064E3B] text-sm font-medium rounded-sm cursor-pointer"
+                  >
+                    {t.viewDetails}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={openDemoModal}
+                    className="px-5 py-2.5 bg-[#064E3B] text-[#FAF8F1] text-sm font-semibold rounded-sm cursor-pointer"
+                  >
+                    {t.applyForHajj}
+                  </button>
+                </div>
               </div>
             ))}
           </div>
@@ -270,7 +277,7 @@ export function HajjPackagesPage() {
 }
 
 export function PackageDetailPage({ slug }: { slug: string }) {
-  const { lang, navigate, site, getContentText } = useApp();
+  const { lang, navigate, site, getContentText, openDemoModal } = useApp();
   const t = UI_COPY[lang];
   const pkg = site.packages.find((p) => p.slug === slug);
 
@@ -381,16 +388,27 @@ export function PackageDetailPage({ slug }: { slug: string }) {
             <button
               type="button"
               disabled={pkg.status === 'sold_out'}
-              onClick={() => navigate(`/book?type=${pkg.type}&package=${encodeURIComponent(pkg.id)}`)}
+              onClick={openDemoModal}
               className="w-full py-3.5 bg-[#064E3B] text-[#FAF8F1] hover:bg-[#022C22] disabled:opacity-50 text-sm font-semibold rounded-sm cursor-pointer"
             >
-              {pkg.status === 'sold_out' ? t.soldOut : t.enquireNow}
+              {pkg.status === 'sold_out'
+                ? t.soldOut
+                : pkg.type === 'hajj'
+                ? t.applyForHajj
+                : t.applyForUmrah}
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate(`/book?type=${pkg.type}&package=${encodeURIComponent(pkg.id)}`)}
+              className="w-full py-3 border border-[#202824]/20 text-[#202824] hover:bg-[#FAF8F1] text-sm font-medium rounded-sm cursor-pointer"
+            >
+              {t.openBookingForm}
             </button>
             <a
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-3.5 border border-[#064E3B] text-[#064E3B] hover:bg-[#FAF8F1] text-sm font-medium rounded-sm inline-flex items-center justify-center gap-2"
+              className="w-full py-3 border border-[#064E3B] text-[#064E3B] hover:bg-[#FAF8F1] text-sm font-medium rounded-sm inline-flex items-center justify-center gap-2"
             >
               <MessageCircle className="w-4 h-4" />
               <span>{t.chatWhatsApp}</span>

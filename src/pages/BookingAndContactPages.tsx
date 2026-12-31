@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import {
   AlertCircle,
-  CheckCircle2,
   Clock,
+  ExternalLink,
   Mail,
   MapPin,
   MessageCircle,
@@ -10,17 +10,16 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext.tsx';
-import { UI_COPY, buildMapsUrl, buildWhatsAppUrl, formatNaira, normalizeDigits } from '../lib/i18n.ts';
-
-interface EnquiryResult {
-  ok: boolean;
-  reference: string;
-  savedTo?: string | null;
-  error?: string;
-}
+import {
+  OFFICIAL_WEBSITE_URL,
+  UI_COPY,
+  buildMapsUrl,
+  buildWhatsAppUrl,
+  normalizeDigits,
+} from '../lib/i18n.ts';
 
 export function BookingPage() {
-  const { lang, site } = useApp();
+  const { lang, site, openDemoModal } = useApp();
   const t = UI_COPY[lang];
 
   const params = useMemo(() => new URLSearchParams(window.location.search), []);
@@ -43,192 +42,14 @@ export function BookingPage() {
   const [accommodationRequest, setAccommodationRequest] = useState('');
   const [additionalRequests, setAdditionalRequests] = useState('');
   const [consentGiven, setConsentGiven] = useState(false);
-  const [honeypot, setHoneypot] = useState('');
 
-  const [submitting, setSubmitting] = useState(false);
-  const [result, setResult] = useState<EnquiryResult | null>(null);
-  const [validationError, setValidationError] = useState('');
-
-  const selectedPkg = site.packages.find((p) => p.id === packageId);
   const totalPilgrims = Math.max(1, Number(adults) + Number(children));
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setValidationError('');
-    if (!fullName.trim() || !phone.trim() || !consentGiven) {
-      setValidationError(
-        lang === 'ar'
-          ? 'يرجى إدخال الاسم ورقم الهاتف والموافقة على التواصل.'
-          : 'Please enter your full name, phone number, and consent to be contacted.'
-      );
-      return;
-    }
-
-    setSubmitting(true);
-    try {
-      const res = await fetch('/api/enquiries', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Requested-With': 'XMLHttpRequest',
-        },
-        body: JSON.stringify({
-          enquiryType,
-          fullName,
-          phone,
-          whatsapp: whatsapp || phone,
-          email,
-          nationality,
-          residence,
-          packageId,
-          packageTitle: selectedPkg
-            ? lang === 'ar'
-              ? selectedPkg.titleAr
-              : selectedPkg.titleEn
-            : enquiryType === 'hajj_waitlist'
-            ? 'Hajj Registration Updates'
-            : 'General Pilgrimage Enquiry',
-          preferredPeriod: preferredPeriod || (selectedPkg ? selectedPkg.travelPeriodEn : ''),
-          totalPilgrims,
-          adults: Number(adults),
-          children: Number(children),
-          accommodationRequest,
-          additionalRequests,
-          consentGiven,
-          company_website: honeypot,
-        }),
-      });
-      const contentType = res.headers.get('content-type') || '';
-      if (!contentType.includes('application/json')) {
-        setResult({
-          ok: false,
-          reference: 'DEMO',
-          error: t.demoBookingBody,
-        });
-        return;
-      }
-      const data = (await res.json()) as EnquiryResult;
-      if (data.ok && data.savedTo === 'google_sheets') {
-        setResult(data);
-      } else {
-        setResult({
-          ok: false,
-          reference: data.reference || 'DEMO',
-          error: data.error || t.demoBookingBody,
-        });
-      }
-    } catch {
-      setResult({
-        ok: false,
-        reference: 'DEMO',
-        error: t.demoBookingBody,
-      });
-    } finally {
-      setSubmitting(false);
-    }
+    // Demonstration website: never collect, store, transmit, or generate fake booking references.
+    openDemoModal();
   };
-
-  if (result) {
-    const waText = `Assalamu Alaikum, I submitted an enquiry (${result.reference}) for ${
-      selectedPkg ? selectedPkg.titleEn : enquiryType
-    } — ${fullName}, ${totalPilgrims} pilgrim(s), phone: ${phone}.`;
-    const waLink = buildWhatsAppUrl(site.settings.whatsappNumber, waText);
-
-    return (
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-20">
-        <div className="bg-white border border-[#202824]/12 p-8 sm:p-10 space-y-6">
-          {result.ok ? (
-            <>
-              <div className="flex items-start gap-3">
-                <CheckCircle2 className="w-7 h-7 text-[#064E3B] shrink-0 mt-0.5" />
-                <div className="space-y-2">
-                  <h1 className="font-display text-3xl font-semibold text-[#022C22]">
-                    {lang === 'ar' ? 'تم استلام استفسارك' : 'Your Enquiry Has Been Received'}
-                  </h1>
-                  <p className="text-sm text-[#202824]/78 leading-relaxed">
-                    {lang === 'ar'
-                      ? 'تم حفظ استفسارك بنجاح في قاعدة بيانات الوكالة. سيتواصل معك مستشارنا قريباً لتوضيح التوفر والبرنامج النهائي.'
-                      : 'Your enquiry has been recorded in our database. An adviser from our Osogbo office will contact you shortly to discuss current availability and written itinerary details.'}
-                  </p>
-                </div>
-              </div>
-              <div className="p-5 bg-[#FAF8F1] border border-[#202824]/10">
-                <p className="text-xs text-[#202824]/60">
-                  {lang === 'ar' ? 'الرقم المرجعي للاستفسار' : 'Unique Enquiry Reference'}
-                </p>
-                <p className="text-2xl font-semibold text-[#064E3B] tabular-nums mt-1">
-                  {result.reference}
-                </p>
-              </div>
-            </>
-          ) : (
-            <div className="flex items-start gap-3">
-              <AlertCircle className="w-7 h-7 text-[#B45309] shrink-0 mt-0.5" />
-              <div className="space-y-2">
-                <h1 className="font-display text-3xl font-semibold text-[#022C22]">
-                  {result.reference === 'DEMO'
-                    ? t.demoBookingTitle
-                    : lang === 'ar'
-                    ? 'لم يتم حفظ الاستفسار في قاعدة البيانات'
-                    : 'Enquiry Not Saved to Database'}
-                </h1>
-                <p className="text-sm text-[#202824]/80 leading-relaxed">{result.error}</p>
-                {result.reference && result.reference !== 'DRAFT' && result.reference !== 'DEMO' && (
-                  <p className="text-xs text-[#202824]/65 tabular-nums pt-1">
-                    {lang === 'ar' ? 'المرجع المؤقت للواتساب:' : 'Draft WhatsApp reference:'}{' '}
-                    <strong>{result.reference}</strong>
-                  </p>
-                )}
-              </div>
-            </div>
-          )}
-
-          <p className="text-xs text-[#202824]/65 leading-relaxed border-t border-[#202824]/10 pt-4">
-            {t.enquiryDisclaimer}
-          </p>
-
-          <div className="flex flex-wrap gap-3 pt-2">
-            {result.reference !== 'DEMO' && (
-              <a
-                href={waLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-[#064E3B] text-[#FAF8F1] hover:bg-[#022C22] text-sm font-semibold rounded-sm"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>
-                  {result.ok
-                    ? lang === 'ar'
-                      ? 'متابعة عبر واتساب بالمرجع'
-                      : 'Continue on WhatsApp With Reference'
-                    : lang === 'ar'
-                    ? 'متابعة الاستفسار عبر واتساب'
-                    : 'Contact via WhatsApp'}
-                </span>
-              </a>
-            )}
-            <button
-              type="button"
-              onClick={() => setResult(null)}
-              className={
-                result.reference === 'DEMO'
-                  ? 'px-6 py-3 bg-[#064E3B] text-[#FAF8F1] hover:bg-[#022C22] text-sm font-semibold rounded-sm cursor-pointer'
-                  : 'px-5 py-3 border border-[#202824]/25 text-[#202824] text-sm font-medium rounded-sm cursor-pointer'
-              }
-            >
-              {result.reference === 'DEMO'
-                ? lang === 'ar'
-                  ? 'العودة إلى النموذج'
-                  : 'Back to Form'
-                : lang === 'ar'
-                ? 'تقديم استفسار آخر'
-                : 'Submit Another Enquiry'}
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div>
@@ -251,24 +72,10 @@ export function BookingPage() {
           className="bg-white border border-[#202824]/12 p-6 sm:p-10 space-y-8"
           noValidate
         >
-          {/* Honeypot field for spam protection */}
-          <div className="hidden" aria-hidden="true">
-            <label>
-              Website
-              <input
-                type="text"
-                tabIndex={-1}
-                autoComplete="off"
-                value={honeypot}
-                onChange={(e) => setHoneypot(e.target.value)}
-              />
-            </label>
-          </div>
-
-          <div className="p-4 bg-[#FAF8F1] border border-[#C6A15B] text-xs text-[#022C22] leading-relaxed flex items-start gap-2.5">
+          <div className="p-4 bg-[#FAF8F1] border border-[#C6A15B]/60 text-xs text-[#022C22] leading-relaxed flex items-start gap-2.5">
             <AlertCircle className="w-4 h-4 text-[#B45309] shrink-0 mt-0.5" />
             <span>
-              <strong>{t.demoShortLabel}:</strong> {t.demoBookingBody}
+              <strong>{t.demoShortLabel}:</strong> {t.demoFormNotice}
             </span>
           </div>
 
@@ -318,7 +125,12 @@ export function BookingPage() {
                 </option>
                 {site.packages.map((p) => (
                   <option key={p.id} value={p.id}>
-                    {lang === 'ar' ? p.titleAr : p.titleEn} — {formatNaira(p.priceNgn, lang)}
+                    {lang === 'ar' ? p.titleAr : p.titleEn} —{' '}
+                    {p.priceNgn === null
+                      ? lang === 'ar'
+                        ? 'عند الطلب'
+                        : 'Upon Enquiry'
+                      : `₦${p.priceNgn.toLocaleString('en-NG')}`}
                   </option>
                 ))}
               </select>
@@ -498,24 +310,24 @@ export function BookingPage() {
             </span>
           </label>
 
-          {validationError && (
-            <p className="text-sm text-[#991B1B]" role="alert">
-              {validationError}
-            </p>
-          )}
-
           <div className="pt-2 space-y-4">
-            <button
-              type="submit"
-              disabled={submitting}
-              className="w-full sm:w-auto px-8 py-3.5 bg-[#064E3B] text-[#FAF8F1] hover:bg-[#022C22] disabled:opacity-60 text-sm font-semibold rounded-sm cursor-pointer"
-            >
-              {submitting
-                ? lang === 'ar'
-                  ? 'جاري الإرسال...'
-                  : 'Submitting...'
-                : t.enquireNow}
-            </button>
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="submit"
+                className="w-full sm:w-auto px-8 py-3.5 bg-[#064E3B] text-[#FAF8F1] hover:bg-[#022C22] text-sm font-semibold rounded-sm cursor-pointer"
+              >
+                {t.submitRegistration}
+              </button>
+              <a
+                href={OFFICIAL_WEBSITE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3.5 border border-[#064E3B] text-[#064E3B] hover:bg-[#FAF8F1] text-sm font-medium rounded-sm"
+              >
+                <span>{t.officialWebsite}</span>
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            </div>
             <p className="text-xs text-[#202824]/65 leading-relaxed">{t.enquiryDisclaimer}</p>
           </div>
         </form>
@@ -525,15 +337,13 @@ export function BookingPage() {
 }
 
 export function ContactPage() {
-  const { lang, site } = useApp();
+  const { lang, site, openDemoModal } = useApp();
   const t = UI_COPY[lang];
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [consent, setConsent] = useState(false);
-  const [sending, setSending] = useState(false);
-  const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
 
   const waHref = buildWhatsAppUrl(
     site.settings.whatsappNumber,
@@ -542,76 +352,10 @@ export function ContactPage() {
       : 'Assalamu Alaikum, I would like to speak with the AL-HUDAA WAL-FURQAAN office in Osogbo.'
   );
 
-  const onContactSubmit = async (e: React.FormEvent) => {
+  const onContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !phone.trim() || !consent) {
-      setFeedback({
-        ok: false,
-        text:
-          lang === 'ar'
-            ? 'يرجى إدخال الاسم ورقم الهاتف والموافقة على التواصل.'
-            : 'Please complete your name, phone number, and consent checkbox.',
-      });
-      return;
-    }
-    setSending(true);
-    setFeedback(null);
-    try {
-      const res = await fetch('/api/enquiries', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Requested-With': 'XMLHttpRequest',
-        },
-        body: JSON.stringify({
-          enquiryType: 'contact',
-          fullName: name,
-          phone,
-          email,
-          packageTitle: 'Contact Message',
-          totalPilgrims: 1,
-          adults: 1,
-          children: 0,
-          additionalRequests: message,
-          consentGiven: consent,
-          company_website: '',
-        }),
-      });
-      const contentType = res.headers.get('content-type') || '';
-      if (!contentType.includes('application/json')) {
-        setFeedback({ ok: false, text: t.demoBookingBody });
-        return;
-      }
-      const data = (await res.json()) as {
-        ok: boolean;
-        savedTo?: string | null;
-        reference?: string;
-        error?: string;
-      };
-      if (data.ok && data.savedTo === 'google_sheets') {
-        setFeedback({
-          ok: true,
-          text:
-            lang === 'ar'
-              ? `تم استلام رسالتك بنجاح (المرجع: ${data.reference}).`
-              : `Message saved successfully (Reference: ${data.reference}). Our team will reach out shortly.`,
-        });
-        setName('');
-        setPhone('');
-        setEmail('');
-        setMessage('');
-        setConsent(false);
-      } else {
-        setFeedback({ ok: false, text: data.error || t.demoBookingBody });
-      }
-    } catch {
-      setFeedback({
-        ok: false,
-        text: t.demoBookingBody,
-      });
-    } finally {
-      setSending(false);
-    }
+    // Demonstration website: never collect, store, or transmit personal enquiries.
+    openDemoModal();
   };
 
   return (
@@ -723,6 +467,15 @@ export function ContactPage() {
                 <Phone className="w-4 h-4" />
                 <span>{t.callNow}</span>
               </a>
+              <a
+                href={OFFICIAL_WEBSITE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#C6A15B] text-[#022C22] hover:bg-white text-sm font-medium rounded-sm"
+              >
+                <span>{t.officialWebsite}</span>
+                <ExternalLink className="w-4 h-4 text-[#C6A15B]" />
+              </a>
             </div>
             <p className="text-xs text-[#202824]/60 tabular-nums pt-1">
               {t.cacLabel} {site.settings.cacNumber}
@@ -749,15 +502,16 @@ export function ContactPage() {
         <div className="lg:col-span-6">
           <form
             onSubmit={onContactSubmit}
+            noValidate
             className="bg-white border border-[#202824]/12 p-7 sm:p-9 space-y-5"
           >
             <h2 className="font-display text-3xl font-semibold text-[#022C22]">
               {lang === 'ar' ? 'أرسل رسالة' : 'Send an Enquiry Message'}
             </h2>
-            <div className="p-4 bg-[#FAF8F1] border border-[#C6A15B] text-xs text-[#022C22] leading-relaxed flex items-start gap-2.5">
+            <div className="p-4 bg-[#FAF8F1] border border-[#C6A15B]/60 text-xs text-[#022C22] leading-relaxed flex items-start gap-2.5">
               <AlertCircle className="w-4 h-4 text-[#B45309] shrink-0 mt-0.5" />
               <span>
-                <strong>{t.demoShortLabel}:</strong> {t.demoBookingBody}
+                <strong>{t.demoShortLabel}:</strong> {t.demoFormNotice}
               </span>
             </div>
             <div>
@@ -821,27 +575,11 @@ export function ContactPage() {
                   : 'I consent to AL-HUDAA WAL-FURQAAN contacting me in response to this enquiry.'}
               </span>
             </label>
-            {feedback && (
-              <p
-                className={`text-xs leading-relaxed ${
-                  feedback.ok ? 'text-[#064E3B]' : 'text-[#991B1B]'
-                }`}
-              >
-                {feedback.text}
-              </p>
-            )}
             <button
               type="submit"
-              disabled={sending}
-              className="px-6 py-3 bg-[#064E3B] text-[#FAF8F1] hover:bg-[#022C22] disabled:opacity-60 text-sm font-semibold rounded-sm cursor-pointer"
+              className="px-6 py-3 bg-[#064E3B] text-[#FAF8F1] hover:bg-[#022C22] text-sm font-semibold rounded-sm cursor-pointer"
             >
-              {sending
-                ? lang === 'ar'
-                  ? 'جاري الإرسال...'
-                  : 'Sending...'
-                : lang === 'ar'
-                ? 'إرسال الرسالة'
-                : 'Send Message'}
+              {lang === 'ar' ? 'إرسال الرسالة' : 'Send Message'}
             </button>
           </form>
         </div>

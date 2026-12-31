@@ -26,6 +26,9 @@ interface AppContextValue {
   loadingSite: boolean;
   refreshSite: () => Promise<void>;
   getContentText: (key: string, fallbackEn: string, fallbackAr: string) => string;
+  demoModalOpen: boolean;
+  openDemoModal: () => void;
+  closeDemoModal: () => void;
 }
 
 const DEFAULT_PAYLOAD: PublicSitePayload = {
@@ -53,6 +56,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [path, setPath] = useState<string>(() => window.location.pathname || '/');
   const [site, setSite] = useState<PublicSitePayload>(DEFAULT_PAYLOAD);
   const [loadingSite, setLoadingSite] = useState<boolean>(true);
+  const [demoModalOpen, setDemoModalOpen] = useState<boolean>(false);
+
+  const openDemoModal = useCallback(() => setDemoModalOpen(true), []);
+  const closeDemoModal = useCallback(() => setDemoModalOpen(false), []);
 
   const setLang = useCallback((next: Language) => {
     setLangState(next);
@@ -147,6 +154,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         loadingSite,
         refreshSite,
         getContentText,
+        demoModalOpen,
+        openDemoModal,
+        closeDemoModal,
       }}
     >
       {children}

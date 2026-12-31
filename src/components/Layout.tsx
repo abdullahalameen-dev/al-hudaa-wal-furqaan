@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ChevronDown,
+  ExternalLink,
   Globe,
   Mail,
   MapPin,
@@ -10,7 +11,14 @@ import {
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext.tsx';
-import { UI_COPY, buildMapsUrl, buildWhatsAppUrl, normalizeDigits } from '../lib/i18n.ts';
+import {
+  OFFICIAL_WEBSITE_URL,
+  UI_COPY,
+  buildMapsUrl,
+  buildWhatsAppUrl,
+  normalizeDigits,
+} from '../lib/i18n.ts';
+import { DemoNoticeModal } from './DemoNoticeModal.tsx';
 
 function BrandMark({ logoUrl, shortName }: { logoUrl: string; shortName: string }) {
   const [logoFailed, setLogoFailed] = useState(false);
@@ -86,15 +94,21 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF8F1] text-[#202824]">
-      {/* Top Announcement Bar — scrolls away cleanly so mobile sticky stays well below 15% */}
+      {/* Top Announcement Bar — clean agency info, scrolls away naturally */}
       <div className="bg-[#022C22] text-[#FAF8F1] text-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
-          <p className="truncate font-normal tracking-wide text-[#C6A15B]">
-            {t.demoBanner}
-          </p>
-          <span className="hidden md:inline text-[#FAF8F1]/60 truncate max-w-xs">
+          <p className="truncate font-normal tracking-wide text-[#FAF8F1]/90">
             {announcement}
-          </span>
+          </p>
+          <a
+            href={OFFICIAL_WEBSITE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center gap-1.5 text-[#C6A15B] hover:text-[#FAF8F1] transition-colors whitespace-nowrap shrink-0"
+          >
+            <span>{t.officialWebsite}</span>
+            <ExternalLink className="w-3 h-3" />
+          </a>
         </div>
       </div>
 
@@ -386,6 +400,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <p className="text-xs text-[#FAF8F1]/70 pt-1">
                 {lang === 'ar' ? site.settings.businessHoursAr : site.settings.businessHoursEn}
               </p>
+              <a
+                href={OFFICIAL_WEBSITE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex items-center gap-2 px-4 py-2 rounded-sm border border-[#C6A15B]/55 text-[#C6A15B] hover:bg-[#C6A15B] hover:text-[#022C22] text-xs font-semibold transition-colors"
+              >
+                <Globe className="w-3.5 h-3.5 shrink-0" />
+                <span>{t.officialWebsite}</span>
+                <ExternalLink className="w-3 h-3 shrink-0" />
+              </a>
               {(() => {
                 const links = [
                   { label: 'Facebook', url: site.settings.socialFacebook },
@@ -418,11 +442,20 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <p>
                 © {new Date().getFullYear()} {site.settings.companyName}.
               </p>
-              <p className="text-[#C6A15B]/90">
-                {t.demoBanner}
+              <p className="text-[#FAF8F1]/55">
+                {t.footerDemoNotice}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <a
+                href={OFFICIAL_WEBSITE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[#C6A15B] hover:text-[#FAF8F1] font-medium transition-colors"
+              >
+                <span>{t.officialWebsite}</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
               <button
                 type="button"
                 onClick={() => navigate('/policies/privacy')}
@@ -462,6 +495,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       </footer>
+
+      <DemoNoticeModal />
     </div>
   );
 }

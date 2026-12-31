@@ -20,6 +20,8 @@ export function buildMapsUrl(address: string): string {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 }
 
+export const OFFICIAL_WEBSITE_URL = 'https://www.alhudaawalfurqaantravels.com.ng';
+
 export const UI_COPY = {
   en: {
     brandShort: 'Al-Hudaa Wal-Furqaan',
@@ -36,6 +38,11 @@ export const UI_COPY = {
     navFaq: 'FAQ',
     navContact: 'Contact',
     bookJourney: 'Book Your Journey',
+    bookNow: 'Book Now',
+    applyForUmrah: 'Apply for Umrah',
+    applyForHajj: 'Apply for Hajj',
+    submitRegistration: 'Submit Registration',
+    openBookingForm: 'Open Booking Form',
     explorePackages: 'Explore Packages',
     chatWhatsApp: 'Chat on WhatsApp',
     contactTeam: 'Contact Our Team',
@@ -46,7 +53,7 @@ export const UI_COPY = {
     whyTravelTitle: 'Why Travel With Us',
     whyTravelSub: 'Clear communication, thoughtful organisation, and respectful service at every step.',
     featuredPackagesTitle: 'Available Umrah Packages',
-    featuredPackagesSub: 'Select a package to review reference inclusions or send an enquiry to confirm current availability and final written itinerary.',
+    featuredPackagesSub: 'Select a package to review reference inclusions or open the registration form.',
     journeyProcessTitle: 'Your Six-Step Journey',
     journeyProcessSub: 'From first conversation to safe return, every stage is guided with clarity and care.',
     educationalTitle: 'Pilgrim Education & Guides',
@@ -55,7 +62,7 @@ export const UI_COPY = {
     testimonialsNote: 'Historical testimonials describe individual past journeys and do not automatically define current package inclusions.',
     faqTitle: 'Frequently Asked Questions',
     finalCtaTitle: 'Take the First Step Towards Your Sacred Journey.',
-    finalCtaSub: 'Speak with an adviser in Osogbo or send an enquiry online—no account registration required.',
+    finalCtaSub: 'Speak with an adviser in Osogbo or explore our packages and registration process online.',
     headOffice: 'Head Office',
     branchOffice: 'Branch Office',
     businessHours: 'Business Hours',
@@ -77,12 +84,20 @@ export const UI_COPY = {
     referenceScheduleNote: 'Imported reference schedule — subject to final confirmation',
     soldOut: 'Sold Out',
     perPerson: 'per person',
-    demoBanner:
-      'Portfolio Demonstration — Bookings, enquiries, and payments are not currently operational.',
-    demoShortLabel: 'Portfolio Demo',
-    demoBookingTitle: 'Portfolio Demonstration — Enquiry Not Sent',
-    demoBookingBody:
-      'This website is published as a portfolio demonstration project, not an officially operational travel agency portal. No booking enquiry has been saved or delivered, and no payments are accepted here.',
+    officialWebsite: 'Official Website',
+    footerDemoNotice:
+      'Online registration and booking are not active on this demonstration website.',
+    demoShortLabel: 'Demonstration Website',
+    demoFormNotice:
+      'Please note: online registration and booking are not active on this demonstration website. Do not enter sensitive personal details. Clicking submit will redirect you to our official website.',
+    demoModalTitle: 'This Is a Demonstration Website',
+    demoModalParagraphs: [
+      'Thank you for your interest in AL-HUDAA WAL-FURQAAN HAJJ AND UMRAH SERVICES.',
+      'You are currently using our portfolio demonstration website. Registration and booking submissions are not active on this website.',
+      'To make an official enquiry or register for Hajj or Umrah, please visit our official website using the button below.',
+    ],
+    demoModalVisitBtn: 'Visit Official Website',
+    demoModalCloseBtn: 'Close',
   },
   ar: {
     brandShort: 'الهدى والفرقان',
@@ -99,6 +114,11 @@ export const UI_COPY = {
     navFaq: 'الأسئلة الشائعة',
     navContact: 'تواصل معنا',
     bookJourney: 'احجز رحلتك',
+    bookNow: 'احجز الآن',
+    applyForUmrah: 'التقديم للعمرة',
+    applyForHajj: 'التقديم للحج',
+    submitRegistration: 'تقديم التسجيل',
+    openBookingForm: 'فتح نموذج الحجز',
     explorePackages: 'استكشف الباقات',
     chatWhatsApp: 'تواصل عبر واتساب',
     contactTeam: 'تواصل مع فريقنا',
@@ -109,7 +129,7 @@ export const UI_COPY = {
     whyTravelTitle: 'لماذا تسافر معنا؟',
     whyTravelSub: 'تواصل واضح، وتنظيم دقيق، وخدمة كريمة في كل خطوة.',
     featuredPackagesTitle: 'باقات العمرة المتاحة',
-    featuredPackagesSub: 'اختر الباقة للاطلاع على التفاصيل المرجعية أو إرسال استفسار لتأكيد التوفر والبرنامج النهائي المكتوب.',
+    featuredPackagesSub: 'اختر الباقة للاطلاع على التفاصيل المرجعية أو فتح نموذج التسجيل.',
     journeyProcessTitle: 'رحلتك في ست خطوات',
     journeyProcessSub: 'من الاستشارة الأولى حتى العودة بسلام، نرافقك بوضوح وعناية.',
     educationalTitle: 'التوعية وأدلة الحاج والمعتمر',
@@ -118,7 +138,7 @@ export const UI_COPY = {
     testimonialsNote: 'تصف الشهادات السابقة تجارب فردية مضت ولا تحدد تلقائياً تفاصيل الباقات الحالية.',
     faqTitle: 'الأسئلة الشائعة',
     finalCtaTitle: 'ابدأ خطوتك الأولى نحو رحلتك المباركة.',
-    finalCtaSub: 'تحدث مع مستشارينا في أوسوجبو أو أرسل استفسارك عبر الإنترنت دون الحاجة لإنشاء حساب.',
+    finalCtaSub: 'تحدث مع مستشارينا في أوسوجبو أو استكشف باقاتنا وإجراءات التسجيل عبر الإنترنت.',
     headOffice: 'المقر الرئيسي',
     branchOffice: 'المكتب الفرعي',
     businessHours: 'ساعات العمل',
@@ -140,11 +160,19 @@ export const UI_COPY = {
     referenceScheduleNote: 'جدول مرجعي مستورد — خاضع للتأكيد النهائي',
     soldOut: 'مكتملة',
     perPerson: 'للشخص',
-    demoBanner:
-      'عرض تجريبي لأغراض معرض الأعمال — الحجوزات والاستفسارات والمدفوعات غير مفعّلة حالياً.',
-    demoShortLabel: 'نسخة عرض تجريبية',
-    demoBookingTitle: 'نسخة عرض تجريبية — لم يتم إرسال الاستفسار',
-    demoBookingBody:
-      'نُشر هذا الموقع كمشروع تجريبي لمعرض الأعمال وليس كبوابة تشغيلية رسمية للوكالة. لم يتم حفظ أو إرسال أي طلب حجز ولا تُقبل أي مدفوعات عبر هذا الموقع.',
+    officialWebsite: 'الموقع الرسمي',
+    footerDemoNotice:
+      'التسجيل والحجز عبر الإنترنت غير مفعّلين في هذه النسخة التجريبية من الموقع.',
+    demoShortLabel: 'موقع تجريبي',
+    demoFormNotice:
+      'ملاحظة: التسجيل والحجز عبر الإنترنت غير مفعّلين في هذه النسخة التجريبية. يرجى عدم إدخال بيانات شخصية حساسة؛ عند النقر على الإرسال سيتم توجيهكم إلى موقعنا الرسمي.',
+    demoModalTitle: 'هذا الموقع تجريبي',
+    demoModalParagraphs: [
+      'نشكر لكم اهتمامكم بخدمات الهدى والفرقان للحج والعمرة.',
+      'أنتم تستخدمون حاليًا النسخة التجريبية من موقعنا، ولا تتوفر خدمة التسجيل أو الحجز الفعلي من خلال هذا الموقع.',
+      'للاستفسار الرسمي أو التسجيل للحج والعمرة، يرجى زيارة موقعنا الرسمي عبر الرابط أدناه.',
+    ],
+    demoModalVisitBtn: 'زيارة الموقع الرسمي',
+    demoModalCloseBtn: 'إغلاق',
   },
 } as const;
