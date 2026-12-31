@@ -71,18 +71,18 @@ export function DemoNoticeModal() {
         {/* Decorative Islamic Geometric Header */}
         <div className="relative bg-[#022C22] px-6 sm:px-8 pt-7 pb-6 text-[#FAF8F1] overflow-hidden">
           <IslamicStarPattern />
-          <div className="relative flex items-start justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="h-11 w-11 rounded-lg bg-[#064E3B] border border-[#C6A15B]/50 flex items-center justify-center shrink-0">
+          <div className="relative flex items-start justify-between gap-3 sm:gap-4">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-lg bg-[#064E3B] border border-[#C6A15B]/50 flex items-center justify-center shrink-0">
                 <Globe className="w-5 h-5 text-[#C6A15B]" strokeWidth={1.75} />
               </div>
-              <div>
+              <div className="min-w-0">
                 <p className="text-[11px] font-medium tracking-wider text-[#C6A15B]">
                   {isRtl ? 'الهدى والفرقان' : 'AL-HUDAA WAL-FURQAAN'}
                 </p>
                 <h2
                   id="demo-modal-title"
-                  className="font-display text-2xl sm:text-[28px] font-semibold leading-snug text-[#FAF8F1]"
+                  className="font-display text-xl sm:text-[28px] font-semibold leading-snug text-[#FAF8F1] break-words"
                 >
                   {t.demoModalTitle}
                 </h2>

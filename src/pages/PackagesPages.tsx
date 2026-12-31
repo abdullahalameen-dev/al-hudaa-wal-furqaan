@@ -17,16 +17,18 @@ export function UmrahPackagesPage() {
 
   return (
     <div>
-      <section className="bg-[#022C22] text-[#FAF8F1] py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl space-y-4">
-          <h1 className="font-display text-4xl sm:text-5xl font-semibold">
-            {lang === 'ar' ? 'باقات العمرة' : 'Umrah Packages'}
-          </h1>
+      <section className="bg-[#022C22] text-[#FAF8F1] py-16 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl space-y-4">
+            <h1 className="font-display text-3xl sm:text-5xl font-semibold">
+              {lang === 'ar' ? 'باقات العمرة' : 'Umrah Packages'}
+            </h1>
           <p className="text-base text-[#FAF8F1]/82 leading-relaxed">
             {lang === 'ar'
               ? 'استعرض باقات العمرة المنشورة وأرسل استفسارك لتأكيد التوفر والأسعار النهائية والبرنامج المكتوب.'
               : 'Review published Umrah packages below and send an enquiry to confirm current availability, departure schedule, and written inclusions.'}
           </p>
+          </div>
         </div>
       </section>
 
@@ -67,7 +69,7 @@ export function UmrahPackagesPage() {
                   key={pkg.id}
                   className="grid grid-cols-1 lg:grid-cols-12 bg-white border border-[#202824]/10 overflow-hidden"
                 >
-                  <div className="lg:col-span-5 aspect-[4/3] lg:aspect-auto min-h-[260px] bg-[#022C22]">
+                  <div className="lg:col-span-5 aspect-[4/3] lg:aspect-auto min-h-[240px] bg-[#022C22] min-w-0">
                     <SafeImage
                       src={pkg.imageUrl}
                       alt={lang === 'ar' ? pkg.titleAr : pkg.titleEn}
@@ -75,7 +77,7 @@ export function UmrahPackagesPage() {
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
+                  <div className="lg:col-span-7 p-5 sm:p-8 flex flex-col justify-between gap-6 min-w-0">
                     <div className="space-y-4">
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#202824]/65">
                         <span>{lang === 'ar' ? pkg.travelPeriodAr : pkg.travelPeriodEn}</span>
@@ -117,11 +119,11 @@ export function UmrahPackagesPage() {
                           {lang === 'ar' ? pkg.priceNoteAr : pkg.priceNoteEn}
                         </p>
                       </div>
-                      <div className="flex flex-wrap gap-3">
+                      <div className="flex flex-wrap gap-2.5 sm:gap-3">
                         <button
                           type="button"
                           onClick={() => navigate(`/packages/${pkg.slug}`)}
-                          className="px-4 py-2.5 border border-[#064E3B] text-[#064E3B] hover:bg-[#FAF8F1] text-sm font-medium rounded-sm cursor-pointer whitespace-nowrap"
+                          className="px-4 py-2.5 border border-[#064E3B] text-[#064E3B] hover:bg-[#FAF8F1] text-sm font-medium rounded-sm cursor-pointer"
                         >
                           {t.viewDetails}
                         </button>
@@ -129,7 +131,7 @@ export function UmrahPackagesPage() {
                           type="button"
                           disabled={pkg.status === 'sold_out'}
                           onClick={openDemoModal}
-                          className="px-5 py-2.5 bg-[#064E3B] text-[#FAF8F1] hover:bg-[#022C22] disabled:opacity-50 text-sm font-semibold rounded-sm cursor-pointer whitespace-nowrap"
+                          className="px-5 py-2.5 bg-[#064E3B] text-[#FAF8F1] hover:bg-[#022C22] disabled:opacity-50 text-sm font-semibold rounded-sm cursor-pointer"
                         >
                           {pkg.status === 'sold_out' ? t.soldOut : t.bookNow}
                         </button>
@@ -137,9 +139,9 @@ export function UmrahPackagesPage() {
                           href={waLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-[#064E3B] hover:text-[#C6A15B] whitespace-nowrap"
+                          className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2.5 text-sm font-medium text-[#064E3B] hover:text-[#C6A15B]"
                         >
-                          <MessageCircle className="w-4 h-4" />
+                          <MessageCircle className="w-4 h-4 shrink-0" />
                           <span>WhatsApp</span>
                         </a>
                       </div>
@@ -181,11 +183,12 @@ export function HajjPackagesPage() {
             className="w-full h-full object-cover"
           />
         </div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl space-y-5">
-          <p className="text-xs text-[#C6A15B] font-medium inline-flex items-center gap-2">
-            <Calendar className="w-3.5 h-3.5" />
-            <span>{lang === 'ar' ? 'الحج' : 'Hajj Pilgrimage'}</span>
-          </p>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl space-y-5">
+            <p className="text-xs text-[#C6A15B] font-medium inline-flex items-center gap-2">
+              <Calendar className="w-3.5 h-3.5 shrink-0" />
+              <span>{lang === 'ar' ? 'الحج' : 'Hajj Pilgrimage'}</span>
+            </p>
           <h1 className="font-display text-4xl sm:text-5xl font-semibold">
             {site.settings.hajjRegistrationOpen
               ? lang === 'ar'
@@ -213,6 +216,7 @@ export function HajjPackagesPage() {
               <MessageCircle className="w-4 h-4" />
               <span>{t.chatWhatsApp}</span>
             </a>
+            </div>
           </div>
         </div>
       </section>
@@ -329,7 +333,7 @@ export function PackageDetailPage({ slug }: { slug: string }) {
       </button>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        <div className="lg:col-span-7 space-y-8">
+        <div className="lg:col-span-7 space-y-8 min-w-0">
           <div className="aspect-[16/10] overflow-hidden bg-[#022C22]">
             <SafeImage
               src={pkg.imageUrl}
@@ -347,24 +351,24 @@ export function PackageDetailPage({ slug }: { slug: string }) {
               {inclusions.map((inc) => (
                 <li key={inc} className="py-3.5 flex items-start gap-3 text-sm text-[#202824]/85">
                   <Check className="w-4 h-4 text-[#C6A15B] shrink-0 mt-0.5" />
-                  <span>{inc}</span>
+                  <span className="min-w-0">{inc}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="p-6 bg-white border border-[#202824]/12 space-y-2">
+          <div className="p-5 sm:p-6 bg-white border border-[#202824]/12 space-y-2">
             <h3 className="text-sm font-semibold text-[#022C22]">{t.packageDisclaimerTitle}</h3>
             <p className="text-sm text-[#202824]/75 leading-relaxed">{disclaimer}</p>
           </div>
         </div>
 
-        <aside className="lg:col-span-5 bg-white border border-[#202824]/12 p-7 space-y-6 lg:sticky lg:top-24">
+        <aside className="lg:col-span-5 min-w-0 bg-white border border-[#202824]/12 p-5 sm:p-7 space-y-6 lg:sticky lg:top-24">
           <div className="space-y-2">
             <p className="text-xs text-[#202824]/65">
               {lang === 'ar' ? pkg.travelPeriodAr : pkg.travelPeriodEn}
             </p>
-            <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#022C22]">
+            <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#022C22] break-words">
               {lang === 'ar' ? pkg.titleAr : pkg.titleEn}
             </h1>
             <p className="text-sm text-[#202824]/78 leading-relaxed pt-1">
@@ -376,7 +380,7 @@ export function PackageDetailPage({ slug }: { slug: string }) {
             <p className="text-xs text-[#202824]/60 mb-1">
               {lang === 'ar' ? 'السعر المعلن' : 'Advertised Price'}
             </p>
-            <p className="text-4xl font-semibold text-[#064E3B] tabular-nums">
+            <p className="text-3xl sm:text-4xl font-semibold text-[#064E3B] tabular-nums break-words">
               {formatNaira(pkg.priceNgn, lang)}
             </p>
             <p className="text-xs text-[#202824]/65 mt-1">

@@ -24,24 +24,24 @@ function BrandMark({ logoUrl, shortName }: { logoUrl: string; shortName: string 
   const [logoFailed, setLogoFailed] = useState(false);
 
   return (
-    <span className="flex items-center gap-2.5 whitespace-nowrap shrink-0">
+    <span className="flex items-center gap-2 sm:gap-2.5 min-w-0 max-w-full">
       {!logoFailed && logoUrl ? (
         <img
           src={logoUrl}
           alt={shortName}
           referrerPolicy="no-referrer"
           onError={() => setLogoFailed(true)}
-          className="h-9 w-9 object-contain shrink-0 rounded-sm"
+          className="h-8 w-8 sm:h-9 sm:w-9 object-contain shrink-0 rounded-sm"
         />
       ) : (
         <span
           aria-hidden="true"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-sm bg-[#064E3B] text-[#C6A15B] font-display text-lg font-semibold shrink-0"
+          className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-sm bg-[#064E3B] text-[#C6A15B] font-display text-base sm:text-lg font-semibold shrink-0"
         >
           AF
         </span>
       )}
-      <span className="font-display text-xl font-semibold tracking-tight text-[#022C22] whitespace-nowrap shrink-0">
+      <span className="font-display text-base sm:text-xl font-semibold tracking-tight text-[#022C22] leading-tight truncate min-w-0">
         {shortName}
       </span>
     </span>
@@ -93,11 +93,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const guidesActive = ['/hajj-guide', '/umrah-guide', '/resources', '/faq'].includes(path);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F1] text-[#202824]">
+    <div className="min-h-screen w-full flex flex-col bg-[#FAF8F1] text-[#202824]">
       {/* Top Announcement Bar — clean agency info, scrolls away naturally */}
-      <div className="bg-[#022C22] text-[#FAF8F1] text-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
-          <p className="truncate font-normal tracking-wide text-[#FAF8F1]/90">
+      <div className="w-full bg-[#022C22] text-[#FAF8F1] text-xs">
+        <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-3">
+          <p className="min-w-0 flex-1 truncate font-normal tracking-wide text-[#FAF8F1]/90">
             {announcement}
           </p>
           <a
@@ -112,23 +112,23 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </div>
 
-      {/* Primary Header — clean single-row, three-zone layout */}
-      <header className="sticky top-0 z-40 bg-[#FFFFFF]/95 backdrop-blur-sm border-b border-[#202824]/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-6">
+      {/* Primary Header — responsive single-row layout across 320px to desktop */}
+      <header className="sticky top-0 z-40 w-full bg-[#FFFFFF]/95 backdrop-blur-sm border-b border-[#202824]/10">
+        <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-2 sm:gap-4">
           {/* Zone 1: Brand Wordmark */}
           <button
             type="button"
             onClick={() => navigate('/')}
-            className="text-start cursor-pointer focus-visible:outline-[#C6A15B]"
+            className="text-start cursor-pointer focus-visible:outline-[#C6A15B] min-w-0 flex-1 xl:flex-none"
             aria-label={site.settings.companyName}
           >
             <BrandMark logoUrl={site.settings.logoUrl} shortName={t.brandShort} />
           </button>
 
-          {/* Zone 2: Primary Nav Links */}
+          {/* Zone 2: Primary Nav Links (xl+ avoids crowding 1024px tablets/laptops) */}
           <nav
             aria-label="Primary"
-            className="hidden lg:flex items-center gap-6 xl:gap-7"
+            className="hidden xl:flex items-center gap-5 2xl:gap-7 shrink-0"
           >
             <button type="button" onClick={() => navigate('/about')} className={linkClass('/about')}>
               {t.navAbout}
@@ -192,21 +192,21 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </nav>
 
           {/* Zone 3: Language Switcher + Primary Action + Mobile Toggle */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={toggleLang}
-              className="inline-flex items-center gap-1.5 px-2.5 py-2 text-xs font-medium text-[#064E3B] hover:bg-[#FAF8F1] border border-[#202824]/15 rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-2 text-xs font-medium text-[#064E3B] hover:bg-[#FAF8F1] border border-[#202824]/15 rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               aria-label="Switch language"
             >
-              <Globe className="w-3.5 h-3.5" strokeWidth={1.75} />
+              <Globe className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
               <span>{lang === 'en' ? 'العربية' : 'EN'}</span>
             </button>
 
             <button
               type="button"
               onClick={() => navigate('/book')}
-              className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium bg-[#064E3B] text-[#FAF8F1] hover:bg-[#022C22] rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="hidden md:inline-flex items-center justify-center px-4 lg:px-5 py-2.5 text-sm font-medium bg-[#064E3B] text-[#FAF8F1] hover:bg-[#022C22] rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               {t.bookJourney}
             </button>
@@ -214,7 +214,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
-              className="lg:hidden inline-flex items-center justify-center w-10 h-10 text-[#022C22] hover:bg-[#FAF8F1] rounded-sm cursor-pointer"
+              className="xl:hidden inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 text-[#022C22] hover:bg-[#FAF8F1] rounded-sm shrink-0 cursor-pointer"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
             >
@@ -223,9 +223,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </div>
 
-        {/* Mobile Drawer */}
+        {/* Mobile & Tablet Drawer */}
         {mobileOpen && (
-          <div className="lg:hidden bg-white border-t border-[#202824]/10 max-h-[82vh] overflow-y-auto">
+          <div className="xl:hidden w-full bg-white border-t border-[#202824]/10 max-h-[82vh] overflow-y-auto">
             <nav aria-label="Mobile" className="px-4 py-4 flex flex-col divide-y divide-[#202824]/8">
               {[
                 { to: '/', label: t.navHome },
@@ -274,14 +274,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
         )}
       </header>
 
-      <main className="flex-1">{children}</main>
+      <main className="flex-1 w-full min-w-0">{children}</main>
 
       {/* Quiet Editorial Footer */}
-      <footer className="bg-[#022C22] text-[#FAF8F1] mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
+      <footer className="w-full bg-[#022C22] text-[#FAF8F1] mt-20">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16 pb-10">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-[#FAF8F1]/12">
             {/* Brand Column */}
-            <div className="space-y-4">
+            <div className="space-y-4 min-w-0">
               <p className="font-display text-2xl font-semibold text-[#FAF8F1] leading-tight">
                 {lang === 'ar' ? site.settings.companyNameAr : site.settings.companyName}
               </p>
@@ -324,7 +324,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </div>
 
             {/* Offices Column */}
-            <div className="space-y-4">
+            <div className="space-y-4 min-w-0">
               <h3 className="text-sm font-semibold text-[#C6A15B] tracking-wide">
                 {lang === 'ar' ? 'مكاتبنا في أوسوجبو' : 'Offices in Osogbo'}
               </h3>
@@ -337,7 +337,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-xs text-[#C6A15B] hover:underline"
                 >
-                  <MapPin className="w-3.5 h-3.5" />
+                  <MapPin className="w-3.5 h-3.5 shrink-0" />
                   <span>{t.directions}</span>
                 </a>
               </div>
@@ -350,14 +350,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-xs text-[#C6A15B] hover:underline"
                 >
-                  <MapPin className="w-3.5 h-3.5" />
+                  <MapPin className="w-3.5 h-3.5 shrink-0" />
                   <span>{t.directions}</span>
                 </a>
               </div>
             </div>
 
             {/* Contact Column */}
-            <div className="space-y-3 text-sm text-[#FAF8F1]/80">
+            <div className="space-y-3 text-sm text-[#FAF8F1]/80 min-w-0">
               <h3 className="text-sm font-semibold text-[#C6A15B] tracking-wide">
                 {t.navContact}
               </h3>
@@ -383,18 +383,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-[#C6A15B] hover:text-[#FAF8F1] transition-colors tabular-nums"
+                className="flex flex-wrap items-center gap-2 text-[#C6A15B] hover:text-[#FAF8F1] transition-colors tabular-nums min-w-0"
               >
                 <MessageCircle className="w-4 h-4 shrink-0" />
-                <span>WhatsApp: {site.settings.whatsappNumber}</span>
+                <span className="min-w-0 break-words">WhatsApp: {site.settings.whatsappNumber}</span>
               </a>
               {site.settings.email && (
                 <a
                   href={`mailto:${site.settings.email}`}
-                  className="flex items-center gap-2 hover:text-[#C6A15B] transition-colors break-all"
+                  className="flex items-start gap-2 hover:text-[#C6A15B] transition-colors min-w-0"
                 >
-                  <Mail className="w-4 h-4 text-[#C6A15B] shrink-0" />
-                  <span>{site.settings.email}</span>
+                  <Mail className="w-4 h-4 text-[#C6A15B] shrink-0 mt-0.5" />
+                  <span className="min-w-0 break-all">{site.settings.email}</span>
                 </a>
               )}
               <p className="text-xs text-[#FAF8F1]/70 pt-1">

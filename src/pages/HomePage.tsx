@@ -123,15 +123,15 @@ export function HomePage() {
               <button
                 type="button"
                 onClick={() => navigate('/umrah')}
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#C6A15B] text-[#022C22] hover:bg-[#d4b26f] text-sm font-semibold rounded-sm transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 bg-[#C6A15B] text-[#022C22] hover:bg-[#d4b26f] text-sm font-semibold rounded-sm transition-colors cursor-pointer"
               >
                 <span>{t.explorePackages}</span>
-                <ArrowRight className={`w-4 h-4 ${lang === 'ar' ? 'rotate-180' : ''}`} />
+                <ArrowRight className={`w-4 h-4 shrink-0 ${lang === 'ar' ? 'rotate-180' : ''}`} />
               </button>
               <button
                 type="button"
                 onClick={() => navigate('/book')}
-                className="inline-flex items-center gap-2 px-6 py-3.5 border border-[#FAF8F1]/45 text-[#FAF8F1] hover:bg-[#FAF8F1]/10 text-sm font-medium rounded-sm transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 border border-[#FAF8F1]/45 text-[#FAF8F1] hover:bg-[#FAF8F1]/10 text-sm font-medium rounded-sm transition-colors cursor-pointer"
               >
                 <span>{t.bookJourney}</span>
               </button>
@@ -139,9 +139,9 @@ export function HomePage() {
                 href={waHero}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-3.5 text-[#FAF8F1]/90 hover:text-[#C6A15B] text-sm font-medium transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-2 sm:px-4 py-3 text-[#FAF8F1]/90 hover:text-[#C6A15B] text-sm font-medium transition-colors"
               >
-                <MessageCircle className="w-4 h-4 text-[#C6A15B]" />
+                <MessageCircle className="w-4 h-4 text-[#C6A15B] shrink-0" />
                 <span>{t.chatWhatsApp}</span>
               </a>
             </div>
@@ -245,10 +245,10 @@ export function HomePage() {
             <button
               type="button"
               onClick={() => navigate('/umrah')}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#064E3B] hover:text-[#C6A15B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#064E3B] hover:text-[#C6A15B] transition-colors cursor-pointer self-start md:self-auto"
             >
               <span>{lang === 'ar' ? 'عرض جميع باقات العمرة' : 'View all Umrah packages'}</span>
-              <ArrowRight className={`w-4 h-4 ${lang === 'ar' ? 'rotate-180' : ''}`} />
+              <ArrowRight className={`w-4 h-4 shrink-0 ${lang === 'ar' ? 'rotate-180' : ''}`} />
             </button>
           </div>
 
@@ -256,7 +256,7 @@ export function HomePage() {
             {umrahPackages.map((pkg) => (
               <article
                 key={pkg.id}
-                className="flex flex-col bg-[#FAF8F1] border border-[#202824]/10 overflow-hidden"
+                className="flex flex-col min-w-0 bg-[#FAF8F1] border border-[#202824]/10 overflow-hidden"
               >
                 <div className="aspect-[4/3] overflow-hidden bg-[#022C22]">
                   <SafeImage
@@ -266,9 +266,9 @@ export function HomePage() {
                     className="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-500"
                   />
                 </div>
-                <div className="p-6 flex flex-col flex-1 gap-4">
-                  <div className="space-y-1.5">
-                    <p className="text-xs text-[#202824]/65 flex items-center gap-2">
+                <div className="p-5 sm:p-6 flex flex-col flex-1 gap-4 min-w-0">
+                  <div className="space-y-1.5 min-w-0">
+                    <p className="text-xs text-[#202824]/65 flex flex-wrap items-center gap-x-2 gap-y-0.5">
                       <span>{lang === 'ar' ? pkg.travelPeriodAr : pkg.travelPeriodEn}</span>
                       <span aria-hidden="true">·</span>
                       <span>
@@ -279,7 +279,7 @@ export function HomePage() {
                           : 'Enquiry Open'}
                       </span>
                     </p>
-                    <h3 className="font-display text-2xl font-semibold text-[#022C22]">
+                    <h3 className="font-display text-2xl font-semibold text-[#022C22] break-words">
                       {lang === 'ar' ? pkg.titleAr : pkg.titleEn}
                     </h3>
                   </div>
@@ -288,9 +288,9 @@ export function HomePage() {
                     {lang === 'ar' ? pkg.summaryAr : pkg.summaryEn}
                   </p>
 
-                  <div className="mt-auto pt-4 border-t border-[#202824]/10 flex items-baseline justify-between gap-4">
-                    <div>
-                      <p className="text-2xl font-semibold text-[#064E3B] tabular-nums">
+                  <div className="mt-auto pt-4 border-t border-[#202824]/10 flex flex-wrap items-baseline justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-xl sm:text-2xl font-semibold text-[#064E3B] tabular-nums">
                         {formatNaira(pkg.priceNgn, lang)}
                       </p>
                       <p className="text-xs text-[#202824]/60">{t.perPerson}</p>
@@ -298,7 +298,7 @@ export function HomePage() {
                     <button
                       type="button"
                       onClick={() => navigate(`/packages/${pkg.slug}`)}
-                      className="px-4 py-2.5 text-sm font-medium bg-[#064E3B] text-[#FAF8F1] hover:bg-[#022C22] rounded-sm transition-colors whitespace-nowrap cursor-pointer"
+                      className="px-4 py-2.5 text-sm font-medium bg-[#064E3B] text-[#FAF8F1] hover:bg-[#022C22] rounded-sm transition-colors cursor-pointer"
                     >
                       {t.viewDetails}
                     </button>
@@ -313,13 +313,13 @@ export function HomePage() {
           </p>
 
           {/* Hajj Registration Closed Feature Panel */}
-          <div className="mt-14 bg-[#022C22] islamic-lattice-subtle text-[#FAF8F1] p-8 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-            <div className="max-w-2xl space-y-3">
+          <div className="mt-14 bg-[#022C22] islamic-lattice-subtle text-[#FAF8F1] p-6 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
+            <div className="max-w-2xl space-y-3 min-w-0">
               <p className="text-xs tracking-wide text-[#C6A15B] font-medium inline-flex items-center gap-2">
-                <Calendar className="w-3.5 h-3.5" />
+                <Calendar className="w-3.5 h-3.5 shrink-0" />
                 <span>{lang === 'ar' ? 'تحديث باقات الحج' : 'Hajj Package Notice'}</span>
               </p>
-              <h3 className="font-display text-3xl sm:text-4xl font-semibold text-[#FAF8F1]">
+              <h3 className="font-display text-2xl sm:text-4xl font-semibold text-[#FAF8F1]">
                 {site.settings.hajjRegistrationOpen
                   ? lang === 'ar'
                     ? 'التسجيل للحج مفتوح الآن'
@@ -330,11 +330,11 @@ export function HomePage() {
                 {lang === 'ar' ? site.settings.hajjNoticeAr : site.settings.hajjNoticeEn}
               </p>
             </div>
-            <div className="shrink-0">
+            <div className="w-full sm:w-auto shrink-0">
               <button
                 type="button"
                 onClick={() => navigate('/book?type=hajj_waitlist')}
-                className="px-6 py-3.5 bg-[#C6A15B] text-[#022C22] hover:bg-[#d4b26f] text-sm font-semibold rounded-sm transition-colors whitespace-nowrap cursor-pointer"
+                className="w-full sm:w-auto px-5 sm:px-6 py-3.5 bg-[#C6A15B] text-[#022C22] hover:bg-[#d4b26f] text-sm font-semibold rounded-sm transition-colors text-center cursor-pointer"
               >
                 {t.notifyHajj}
               </button>
@@ -414,7 +414,7 @@ export function HomePage() {
                   onClick={() => navigate(g.to)}
                   className="w-full text-start p-5 bg-[#022C22]/55 hover:bg-[#022C22] border border-[#FAF8F1]/12 transition-colors flex items-center justify-between gap-4 cursor-pointer"
                 >
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-semibold text-[#FAF8F1]">
                       {lang === 'ar' ? g.titleAr : g.titleEn}
                     </p>
@@ -505,7 +505,7 @@ export function HomePage() {
             <button
               type="button"
               onClick={() => navigate('/faq')}
-              className="text-sm font-semibold text-[#064E3B] hover:text-[#C6A15B] cursor-pointer whitespace-nowrap"
+              className="text-sm font-semibold text-[#064E3B] hover:text-[#C6A15B] cursor-pointer self-start sm:self-auto"
             >
               {lang === 'ar' ? 'عرض جميع الأسئلة' : 'View full FAQ'}
             </button>
@@ -545,8 +545,8 @@ export function HomePage() {
 
       {/* Final CTA */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
-        <div className="bg-[#022C22] islamic-lattice-subtle text-[#FAF8F1] px-6 sm:px-12 py-16 text-center space-y-6">
-          <h2 className="font-display text-3xl sm:text-5xl font-semibold max-w-3xl mx-auto">
+        <div className="bg-[#022C22] islamic-lattice-subtle text-[#FAF8F1] px-5 sm:px-12 py-12 sm:py-16 text-center space-y-6">
+          <h2 className="font-display text-3xl sm:text-5xl font-semibold max-w-3xl mx-auto break-words">
             {t.finalCtaTitle}
           </h2>
           <p className="text-base text-[#FAF8F1]/80 max-w-2xl mx-auto leading-relaxed">

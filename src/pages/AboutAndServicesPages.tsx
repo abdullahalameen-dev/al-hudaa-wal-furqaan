@@ -160,16 +160,18 @@ export function ServicesPage() {
 
   return (
     <div>
-      <section className="bg-[#022C22] text-[#FAF8F1] py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl space-y-4">
-          <h1 className="font-display text-4xl sm:text-5xl font-semibold">
-            {lang === 'ar' ? 'خدماتنا' : 'Our Pilgrimage Services'}
-          </h1>
-          <p className="text-base text-[#FAF8F1]/82 leading-relaxed">
-            {lang === 'ar'
-              ? 'ترتيبات شاملة ومنظمة تساعد الحجاج والمعتمرين على أداء المناسك بطمأنينة ووضوح.'
-              : 'Coordinated support designed to ease avoidable travel stress across every stage of Hajj and Umrah.'}
-          </p>
+      <section className="bg-[#022C22] text-[#FAF8F1] py-16 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl space-y-4">
+            <h1 className="font-display text-3xl sm:text-5xl font-semibold">
+              {lang === 'ar' ? 'خدماتنا' : 'Our Pilgrimage Services'}
+            </h1>
+            <p className="text-base text-[#FAF8F1]/82 leading-relaxed">
+              {lang === 'ar'
+                ? 'ترتيبات شاملة ومنظمة تساعد الحجاج والمعتمرين على أداء المناسك بطمأنينة ووضوح.'
+                : 'Coordinated support designed to ease avoidable travel stress across every stage of Hajj and Umrah.'}
+            </p>
+          </div>
         </div>
       </section>
 
@@ -190,7 +192,7 @@ export function ServicesPage() {
           ))}
         </div>
 
-        <div className="mt-16 p-8 bg-white border border-[#202824]/12 space-y-4 max-w-4xl">
+        <div className="mt-16 p-6 sm:p-8 bg-white border border-[#202824]/12 space-y-4 max-w-4xl">
           <h3 className="text-lg font-semibold text-[#022C22]">
             {lang === 'ar' ? 'ملاحظة حول خدمات الجهات الخارجية' : 'Important Service Notice'}
           </h3>

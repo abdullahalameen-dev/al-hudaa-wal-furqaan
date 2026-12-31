@@ -53,23 +53,25 @@ export function BookingPage() {
 
   return (
     <div>
-      <section className="bg-[#022C22] text-[#FAF8F1] py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl space-y-3">
-          <h1 className="font-display text-4xl sm:text-5xl font-semibold">
-            {t.bookJourney}
-          </h1>
-          <p className="text-base text-[#FAF8F1]/82 leading-relaxed">
-            {lang === 'ar'
-              ? 'لا يلزم إنشاء حساب عميل. قدّم استفسارك وسيتواصل معك أحد مستشارينا لتأكيد التوفر والتفاصيل.'
-              : 'No customer registration required. Submit your booking enquiry below and an adviser will follow up with confirmed availability and itinerary details.'}
-          </p>
+      <section className="bg-[#022C22] text-[#FAF8F1] py-14 sm:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl space-y-3">
+            <h1 className="font-display text-3xl sm:text-5xl font-semibold">
+              {t.bookJourney}
+            </h1>
+            <p className="text-base text-[#FAF8F1]/82 leading-relaxed">
+              {lang === 'ar'
+                ? 'لا يلزم إنشاء حساب عميل. قدّم استفسارك وسيتواصل معك أحد مستشارينا لتأكيد التوفر والتفاصيل.'
+                : 'No customer registration required. Submit your booking enquiry below and an adviser will follow up with confirmed availability and itinerary details.'}
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
         <form
           onSubmit={handleSubmit}
-          className="bg-white border border-[#202824]/12 p-6 sm:p-10 space-y-8"
+          className="bg-white border border-[#202824]/12 p-5 sm:p-10 space-y-8"
           noValidate
         >
           <div className="p-4 bg-[#FAF8F1] border border-[#C6A15B]/60 text-xs text-[#022C22] leading-relaxed flex items-start gap-2.5">
@@ -90,7 +92,7 @@ export function BookingPage() {
 
           {/* Journey & Package Selection */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
+            <div className="min-w-0">
               <label className="block text-sm font-medium text-[#022C22] mb-1.5">
                 {lang === 'ar' ? 'نوع الرحلة' : 'Journey Type'}
               </label>
@@ -99,7 +101,7 @@ export function BookingPage() {
                 onChange={(e) =>
                   setEnquiryType(e.target.value as 'umrah' | 'hajj' | 'hajj_waitlist')
                 }
-                className="w-full px-3.5 py-2.5 text-sm border border-[#202824]/25 bg-white rounded-sm"
+                className="w-full max-w-full min-w-0 px-3.5 py-2.5 text-sm border border-[#202824]/25 bg-white rounded-sm"
               >
                 <option value="umrah">{lang === 'ar' ? 'عمرة' : 'Umrah'}</option>
                 <option value="hajj_waitlist">
@@ -111,14 +113,14 @@ export function BookingPage() {
               </select>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <label className="block text-sm font-medium text-[#022C22] mb-1.5">
                 {lang === 'ar' ? 'الباقة المختارة' : 'Selected Package'}
               </label>
               <select
                 value={packageId}
                 onChange={(e) => setPackageId(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm border border-[#202824]/25 bg-white rounded-sm"
+                className="w-full max-w-full min-w-0 px-3.5 py-2.5 text-sm border border-[#202824]/25 bg-white rounded-sm"
               >
                 <option value="">
                   {lang === 'ar' ? 'اختر باقة (اختياري)' : 'Select a package (optional)'}
@@ -360,21 +362,23 @@ export function ContactPage() {
 
   return (
     <div>
-      <section className="bg-[#022C22] text-[#FAF8F1] py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl space-y-4">
-          <h1 className="font-display text-4xl sm:text-5xl font-semibold">
-            {t.navContact}
-          </h1>
-          <p className="text-base text-[#FAF8F1]/82 leading-relaxed">
-            {lang === 'ar'
-              ? 'زر مكاتبنا في أوسوجبو أو اتصل بنا أو تواصل عبر واتساب خلال ساعات العمل.'
-              : 'Visit our offices in Osogbo, call any of our official lines, or message us directly on WhatsApp.'}
-          </p>
+      <section className="bg-[#022C22] text-[#FAF8F1] py-16 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl space-y-4">
+            <h1 className="font-display text-3xl sm:text-5xl font-semibold">
+              {t.navContact}
+            </h1>
+            <p className="text-base text-[#FAF8F1]/82 leading-relaxed">
+              {lang === 'ar'
+                ? 'زر مكاتبنا في أوسوجبو أو اتصل بنا أو تواصل عبر واتساب خلال ساعات العمل.'
+                : 'Visit our offices in Osogbo, call any of our official lines, or message us directly on WhatsApp.'}
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 lg:grid-cols-12 gap-12">
-        <div className="lg:col-span-6 space-y-10">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+        <div className="lg:col-span-6 space-y-10 min-w-0">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
             <div className="p-6 bg-white border border-[#202824]/12 space-y-3">
               <h2 className="font-semibold text-[#022C22]">{t.headOffice}</h2>
@@ -436,10 +440,10 @@ export function ContactPage() {
               {site.settings.email && (
                 <a
                   href={`mailto:${site.settings.email}`}
-                  className="flex items-center gap-2.5 text-[#202824]/80 hover:text-[#064E3B] pt-1 break-all"
+                  className="flex items-start gap-2.5 text-[#202824]/80 hover:text-[#064E3B] pt-1 min-w-0"
                 >
-                  <Mail className="w-4 h-4 text-[#C6A15B] shrink-0" />
-                  <span>{site.settings.email}</span>
+                  <Mail className="w-4 h-4 text-[#C6A15B] shrink-0 mt-0.5" />
+                  <span className="min-w-0 break-all">{site.settings.email}</span>
                 </a>
               )}
               <div className="flex items-center gap-2.5 text-[#202824]/75 pt-1">
@@ -499,11 +503,11 @@ export function ContactPage() {
           </div>
         </div>
 
-        <div className="lg:col-span-6">
+        <div className="lg:col-span-6 min-w-0">
           <form
             onSubmit={onContactSubmit}
             noValidate
-            className="bg-white border border-[#202824]/12 p-7 sm:p-9 space-y-5"
+            className="bg-white border border-[#202824]/12 p-5 sm:p-9 space-y-5"
           >
             <h2 className="font-display text-3xl font-semibold text-[#022C22]">
               {lang === 'ar' ? 'أرسل رسالة' : 'Send an Enquiry Message'}

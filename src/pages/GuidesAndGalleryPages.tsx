@@ -24,14 +24,16 @@ function GuideSectionView({
 
   return (
     <div>
-      <section className="bg-[#022C22] text-[#FAF8F1] py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl space-y-4">
-          <h1 className="font-display text-4xl sm:text-5xl font-semibold">
-            {lang === 'ar' ? titleAr : titleEn}
-          </h1>
-          <p className="text-base text-[#FAF8F1]/82 leading-relaxed">
-            {lang === 'ar' ? subAr : subEn}
-          </p>
+      <section className="bg-[#022C22] text-[#FAF8F1] py-16 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl space-y-4">
+            <h1 className="font-display text-3xl sm:text-5xl font-semibold">
+              {lang === 'ar' ? titleAr : titleEn}
+            </h1>
+            <p className="text-base text-[#FAF8F1]/82 leading-relaxed">
+              {lang === 'ar' ? subAr : subEn}
+            </p>
+          </div>
         </div>
       </section>
 
@@ -76,7 +78,7 @@ function GuideSectionView({
           <button
             type="button"
             onClick={() => navigate('/book')}
-            className="px-5 py-2.5 bg-[#064E3B] text-[#FAF8F1] hover:bg-[#022C22] text-sm font-semibold rounded-sm whitespace-nowrap cursor-pointer"
+            className="w-full sm:w-auto px-5 py-2.5 bg-[#064E3B] text-[#FAF8F1] hover:bg-[#022C22] text-sm font-semibold rounded-sm cursor-pointer"
           >
             {t.bookJourney}
           </button>
@@ -153,16 +155,18 @@ export function ResourcesPage() {
 
   return (
     <div>
-      <section className="bg-[#022C22] text-[#FAF8F1] py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl space-y-4">
-          <h1 className="font-display text-4xl sm:text-5xl font-semibold">
-            {lang === 'ar' ? 'موارد الحجاج والمعتمرين' : 'Pilgrim Resources & Checklist'}
-          </h1>
-          <p className="text-base text-[#FAF8F1]/82 leading-relaxed">
-            {lang === 'ar'
-              ? 'قائمة استعداد تفاعلية محفوظة على جهازك مع إرشادات الوثائق والأمتعة.'
-              : 'Interactive packing checklist saved on your device alongside travel document and preparation guidance.'}
-          </p>
+      <section className="bg-[#022C22] text-[#FAF8F1] py-16 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl space-y-4">
+            <h1 className="font-display text-3xl sm:text-5xl font-semibold">
+              {lang === 'ar' ? 'موارد الحجاج والمعتمرين' : 'Pilgrim Resources & Checklist'}
+            </h1>
+            <p className="text-base text-[#FAF8F1]/82 leading-relaxed">
+              {lang === 'ar'
+                ? 'قائمة استعداد تفاعلية محفوظة على جهازك مع إرشادات الوثائق والأمتعة.'
+                : 'Interactive packing checklist saved on your device alongside travel document and preparation guidance.'}
+            </p>
+          </div>
         </div>
       </section>
 
@@ -192,7 +196,7 @@ export function ResourcesPage() {
                       <Square className="w-5 h-5 text-[#202824]/40 shrink-0" />
                     )}
                     <span
-                      className={`text-sm ${
+                      className={`text-sm min-w-0 ${
                         isDone ? 'line-through text-[#202824]/50' : 'text-[#202824]'
                       }`}
                     >
@@ -254,16 +258,18 @@ export function GalleryPage() {
 
   return (
     <div>
-      <section className="bg-[#022C22] text-[#FAF8F1] py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl space-y-4">
-          <h1 className="font-display text-4xl sm:text-5xl font-semibold">
-            {lang === 'ar' ? 'معرض الصور' : 'Gallery'}
-          </h1>
-          <p className="text-base text-[#FAF8F1]/82 leading-relaxed">
-            {lang === 'ar'
-              ? 'صور معمارية توضيحية لمكة والمدينة والإقامة ومستلزمات الإحرام. لا تُعرض الصور التوضيحية كصور مجموعات سابقة للوكالة.'
-              : 'Illustrative architectural imagery of Makkah, Madinah, hospitality, and pilgrimage preparation. Illustrative photographs are never presented as agency group photos.'}
-          </p>
+      <section className="bg-[#022C22] text-[#FAF8F1] py-16 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl space-y-4">
+            <h1 className="font-display text-3xl sm:text-5xl font-semibold">
+              {lang === 'ar' ? 'معرض الصور' : 'Gallery'}
+            </h1>
+            <p className="text-base text-[#FAF8F1]/82 leading-relaxed">
+              {lang === 'ar'
+                ? 'صور معمارية توضيحية لمكة والمدينة والإقامة ومستلزمات الإحرام. لا تُعرض الصور التوضيحية كصور مجموعات سابقة للوكالة.'
+                : 'Illustrative architectural imagery of Makkah, Madinah, hospitality, and pilgrimage preparation. Illustrative photographs are never presented as agency group photos.'}
+            </p>
+          </div>
         </div>
       </section>
 
@@ -274,7 +280,7 @@ export function GalleryPage() {
               key={cat.id}
               type="button"
               onClick={() => setFilter(cat.id)}
-              className={`px-4 py-2 text-xs font-medium rounded-sm transition-colors cursor-pointer whitespace-nowrap ${
+              className={`px-3.5 sm:px-4 py-2 text-xs font-medium rounded-sm transition-colors cursor-pointer ${
                 filter === cat.id
                   ? 'bg-[#064E3B] text-[#FAF8F1]'
                   : 'bg-white border border-[#202824]/15 text-[#202824] hover:border-[#064E3B]'
@@ -369,14 +375,16 @@ export function FaqPage() {
 
   return (
     <div>
-      <section className="bg-[#022C22] text-[#FAF8F1] py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl space-y-4">
-          <h1 className="font-display text-4xl sm:text-5xl font-semibold">{t.faqTitle}</h1>
-          <p className="text-base text-[#FAF8F1]/82 leading-relaxed">
-            {lang === 'ar'
-              ? 'إجابات واضحة على الأسئلة الشائعة حول الحجز والباقات والاستعداد للسفر.'
-              : 'Clear answers to common questions about enquiries, Hajj availability, Umrah inclusions, and preparing for travel.'}
-          </p>
+      <section className="bg-[#022C22] text-[#FAF8F1] py-16 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl space-y-4">
+            <h1 className="font-display text-3xl sm:text-5xl font-semibold">{t.faqTitle}</h1>
+            <p className="text-base text-[#FAF8F1]/82 leading-relaxed">
+              {lang === 'ar'
+                ? 'إجابات واضحة على الأسئلة الشائعة حول الحجز والباقات والاستعداد للسفر.'
+                : 'Clear answers to common questions about enquiries, Hajj availability, Umrah inclusions, and preparing for travel.'}
+            </p>
+          </div>
         </div>
       </section>
 
@@ -420,7 +428,7 @@ export function FaqPage() {
           <button
             type="button"
             onClick={() => navigate('/contact')}
-            className="px-5 py-2.5 bg-[#064E3B] text-[#FAF8F1] text-sm font-semibold rounded-sm cursor-pointer whitespace-nowrap"
+            className="w-full sm:w-auto px-5 py-2.5 bg-[#064E3B] text-[#FAF8F1] text-sm font-semibold rounded-sm cursor-pointer"
           >
             {t.contactTeam}
           </button>
