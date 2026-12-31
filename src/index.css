@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --color-emerald-brand: #064e3b;
+  --color-forest-deep: #022c22;
+  --color-gold-champagne: #c6a15b;
+  --color-ivory-warm: #faf8f1;
+  --color-charcoal-dark: #202824;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-arabic: "Cairo", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #faf8f1;
+    color: #202824;
+  }
+
+  html[dir="rtl"] {
+    font-family: var(--font-arabic);
+  }
+
+  html[dir="rtl"] .font-display {
+    font-family: var(--font-arabic);
+    letter-spacing: 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #c6a15b;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural lattice pattern for dark emerald surfaces */
+.islamic-lattice-subtle {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(198, 161, 91, 0.14) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Custom hairline divider with diamond motif */
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(198, 161, 91, 0.55) 20%,
+    rgba(198, 161, 91, 0.55) 80%,
+    transparent 100%
+  );
+}
